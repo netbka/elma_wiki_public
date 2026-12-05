@@ -63,3 +63,19 @@ test('storage failure reports that work is memory-only and keeps the new record'
   const saved=saveWorkspace(unavailable,base,next.state);
   assert.equal(saved.ok,true);assert.equal(saved.notice,'storage');assert.equal(saved.state.requests[0].id,next.id);
 });
+
+test('«Мой ход» shows a role only its own open requests and counts the rest', async () => {
+  const {focusFor,stopOf,STOPS,ROLES,WHY}=await import('../src/workspace/focus.mjs');
+  const requests=initialWorkspace().requests;
+  const open=requests.filter(r=>r.stage!=='done').length;
+  for (const role of Object.keys(ROLES)) {
+    const {mine,rest}=focusFor(role,requests);
+    assert.ok(mine.every(r=>ROLES[role].stages.includes(r.stage)&&WHY[r.stage]));
+    assert.equal(mine.length+rest,open);
+  }
+  assert.deepEqual(focusFor('requester',requests).mine.map(r=>r.id),['W-14']);
+  assert.deepEqual(focusFor('nobody',requests),{mine:[],rest:open});
+  assert.equal(stopOf('needs-answer'),0);
+  assert.equal(stopOf('done'),STOPS.length);
+  assert.equal(stopOf('unknown'),0);
+});

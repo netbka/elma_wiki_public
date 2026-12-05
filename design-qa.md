@@ -68,3 +68,15 @@ Browser check in desktop Chrome, 31 October 2026, against the running service wi
 ## Repository migration
 
 Application source and runtime behavior are unchanged. This is the retained original visual review, not a new browser or iOS Safari test. Migration build and Worker results are recorded in the import PR. See `docs/REPOSITORY_MIGRATION.md`.
+
+## 2026-12-05: «Мой ход» и «Как мы строим интерфейсы»
+
+Проверено в Chrome (Playwright) по сборке `npm run build`, `vite preview`, ширина 1280, 390 и 320 px:
+
+- `#focus`: у аналитика две заявки, у заказчика одна (W-14), у владельца продукта две; заголовок страницы «Мой ход · ELMA Wiki»; заявка из списка открывает свою карточку.
+- `#interface`: двенадцать вопросов, переключение RU/EN, кнопка открывает «Мой ход» на выбранном языке.
+- Горизонтальной прокрутки нет на всех трёх ширинах. На 320 px список вопросов сначала выходил за край на 4 px; исправлено.
+- В консоли одна ошибка 404 — значок сайта; она есть и на основной ветке, это изменение её не добавляет.
+- `npm run test:workspace` 8 из 8, `npm run test:sites` 4 из 4, `npm run test:contact` 16 из 16.
+
+Не проверено: клавиатурный обход и чтение с экрана.
